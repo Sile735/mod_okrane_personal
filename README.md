@@ -1,13 +1,9 @@
 # Okrane's Nutty Balance
 
 A personal balance mod for **Battle Brothers** with the **[Reforged](https://github.com/Battle-Modders/mod-reforged)** mod.
-It makes characters a bit sturdier, smooths out a few annoying perks, adds a **Medic** perk and reworks the **Supporter** perk.
+It smooths out a few annoying perks, adds a **Medic** perk and reworks the **Supporter** perk.
 
 ---
-
-## Characters
-
-- **Hitpoints on level-up:** 3–5 instead of 2–4
 
 ## New Perk: Medic
 
@@ -70,6 +66,9 @@ The mod is **safe to add to or remove from an existing savegame**.
 ---
 
 ## Changelog
+
+**0.6.2**
+- Hitpoints on level-up are back to the base game's 2–4 (the +1 bonus is removed)
 
 **0.6.1**
 - Fixed: the fencing sword hit penalty (Lunge, Sword Thrust) was no longer removed with Reforged 0.9
