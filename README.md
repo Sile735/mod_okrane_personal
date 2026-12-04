@@ -1,14 +1,18 @@
 # Okrane's Nutty Balance
 
 A personal balance mod for **Battle Brothers** with the **[Reforged](https://github.com/Battle-Modders/mod-reforged)** mod.
-It smooths out a few annoying perks, adds a **Medic** perk and reworks the **Supporter** perk.
+It makes characters a bit sturdier, smooths out a few annoying perks, adds a **Medic** perk and reworks the **Supporter** perk.
 
 ---
+
+## Characters
+
+- **Hitpoints on level-up:** 3–5 instead of 2–4
 
 ## New Perk: Medic
 
 *Trained perk group, tier 1*
-- Grants the **Bandage** skill (see below)
+- Grants **Medic's Bandage**: the reworked Bandage (see below) that uses up no bandages, **once per turn** (greyed out until your next turn). Carried bandages stay a separate skill, so you choose which one to use
 - Heals **15 Hitpoints after every battle**
 - Regenerates **5 Hitpoints at the start of each turn**
 - Injuries heal **1 day faster**
@@ -66,6 +70,11 @@ The mod is **safe to add to or remove from an existing savegame**.
 ---
 
 ## Changelog
+
+**0.6.3**
+- Medic: its Bandage is now its own skill, **Medic's Bandage**, usable once per turn and greyed out once used
+- Fixed: a Medic carrying bandages lost the Bandage skill after using up the bandages; now both skills are shown and you choose
+- Hitpoints on level-up are 3–5 again (the 0.6.2 change is undone)
 
 **0.6.2**
 - Hitpoints on level-up are back to the base game's 2–4 (the +1 bonus is removed)

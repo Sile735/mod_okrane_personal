@@ -1,9 +1,8 @@
-// Medic: grants the Bandage skill and the Medic effect (faster injury healing and hitpoint regeneration,
-// see scripts/skills/effects/medic_effect.nut and okrane_nutty_balance/hooks/injury.nut).
+// Medic: grants the Medic's Bandage skill (scripts/skills/actives/rf_medic_bandage_skill.nut) and the Medic effect
+// (faster injury healing and hitpoint regeneration, see scripts/skills/effects/medic_effect.nut and okrane_nutty_balance/hooks/injury.nut).
+// The Medic's Bandage has its own ID, so carried bandages stay a separate skill and using them never takes the perk's skill away.
 this.perk_rf_medic <- ::inherit("scripts/skills/skill", {
-	m = {
-		IsBandageAdded = false	// true if this perk added the Bandage skill (so it only removes its own)
-	},
+	m = {},
 	function create()
 	{
 		this.m.ID = "perk.rf_medic";
@@ -17,23 +16,16 @@ this.perk_rf_medic <- ::inherit("scripts/skills/skill", {
 	function onAdded()
 	{
 		local skills = this.getContainer();
-
-		// Don't add a second Bandage if the character already has one (e.g. from a bandage item)
-		if (!skills.hasSkill("actives.bandage_ally"))
-		{
-			skills.add(::new("scripts/skills/actives/bandage_ally_skill"));
-			this.m.IsBandageAdded = true;
-		}
-
+		if (!skills.hasSkill("actives.rf_medic_bandage"))
+			skills.add(::new("scripts/skills/actives/rf_medic_bandage_skill"));
 		if (!skills.hasSkill("effects.rf_medic"))
 			skills.add(::new("scripts/skills/effects/medic_effect"));
 	}
 
-	// Clean up on respec (the old version removed "actives.rf_medic", an ID that does not exist)
+	// Clean up on respec
 	function onRemoved()
 	{
-		if (this.m.IsBandageAdded)
-			this.getContainer().removeByID("actives.bandage_ally");
+		this.getContainer().removeByID("actives.rf_medic_bandage");
 		this.getContainer().removeByID("effects.rf_medic");
 	}
 });

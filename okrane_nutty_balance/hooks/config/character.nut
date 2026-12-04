@@ -1,2 +1,5 @@
-// Hitpoints gained per level-up: back to the base game's 2-4 since 0.6.2 (the mod used to give 3-5).
-// Nothing is changed here any more.
+// Hitpoints gained per level-up: 3-5 (vanilla 2-4).
+::Const.AttributesLevelUp[::Const.Attributes.Hitpoints] = {
+	Min = 3,
+	Max = 5
+};

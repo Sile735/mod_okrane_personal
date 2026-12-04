@@ -20,7 +20,7 @@
 			{
 				Type = ::UPD.EffectType.Active,
 				Description = [
-					"Unlocks the [$ $|Skill+bandage_ally_skill] skill."
+					"Unlocks the [$ $|Skill+rf_medic_bandage_skill] skill: a Bandage that uses up no bandages, once per turn. Carried bandages stay a separate skill."
 				]
 			}
 		]
