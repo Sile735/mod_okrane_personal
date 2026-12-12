@@ -49,7 +49,7 @@ It makes characters a bit sturdier, smooths out a few annoying perks, adds a **M
   - Removes Bleeding and **treats injuries received up to 2 rounds ago** (injuries show "(Fresh)" and the round they were received)
 - **Deathblow** (daggers) – the +33% damage bonus also works against **Staggered** targets, and those targets take an extra **20% armor-ignoring damage**
 - **Lunge** and **Sword Thrust** (fencing swords) – the **-20% chance to hit** is removed
-- **Net Pull** – range **3** and pulls the target up to **2 tiles** closer
+- **Net Pull** – range **3**; pulls the target in a **straight line** until it stands next to you (2 tiles from range 3, 1 from range 2), stopping early if something is in the way
 - **Free swap:** swapping to or from a **tool** (bombs, nets, …) costs **0 AP once per turn** – shared with Reforged's free dagger swap
 
 ## Items
@@ -70,6 +70,9 @@ The mod is **safe to add to or remove from an existing savegame**.
 ---
 
 ## Changelog
+
+**0.6.4**
+- Net Pull pulls the target in a straight line to the tile next to you. Before, a target at range 2 was pulled next to you and then slid one more tile around you; now it stops next to you. From range 3 it still comes 2 tiles, and stops early if the line is blocked.
 
 **0.6.3**
 - Medic: its Bandage is now its own skill, **Medic's Bandage**, usable once per turn and greyed out once used
