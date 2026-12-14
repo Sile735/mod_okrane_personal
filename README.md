@@ -1,7 +1,7 @@
 # Okrane's Nutty Balance
 
 A personal balance mod for **Battle Brothers** with the **[Reforged](https://github.com/Battle-Modders/mod-reforged)** mod.
-It makes characters a bit sturdier, smooths out a few annoying perks, adds a **Medic** perk and reworks the **Supporter** perk.
+It makes characters a bit sturdier, smooths out a few annoying perks, adds the **Medic** and **Battle Chanter** perks and reworks the **Supporter** perk.
 
 ---
 
@@ -16,6 +16,13 @@ It makes characters a bit sturdier, smooths out a few annoying perks, adds a **M
 - Heals **15 Hitpoints after every battle**
 - Regenerates **5 Hitpoints at the start of each turn**
 - Injuries heal **1 day faster**
+
+## New Perk: Battle Chanter
+
+*Tactician perk group, tier 2*
+- Picking it adds a **Lute** to the company's inventory
+- Holding a Lute unlocks **Battle Song** (5 AP, 20 Fatigue): every ally within **6 tiles** gains **+20%** of your Resolve as Resolve and **+10%** of your Resolve as Initiative. The bonus wears off evenly over **4 turns** (full, ¾, ½, ¼). Playing again keeps the stronger bonus and starts the 4 turns over
+- Holding a **War Drum** unlocks **Drums of War**, the barbarian drummers' skill, weaker: **6 AP, 30 Fatigue**, allies shed **10 Fatigue** (once per turn), reaching allies within **6 tiles**
 
 ## Perk Changes
 
@@ -35,6 +42,7 @@ It makes characters a bit sturdier, smooths out a few annoying perks, adds a **M
 | **General** (every character) | Bags and Belts, **Quick Hands** and **Fortified Mind** |
 | **Fast** | **Pathfinder** at tier 2 (instead of Quick Hands) |
 | **Trained** | **Medic** at tier 1; tier 2 is empty (Quick Hands moved to General) |
+| **Tactician** | **Battle Chanter** at tier 2 |
 
 ## Skills
 
@@ -55,6 +63,7 @@ It makes characters a bit sturdier, smooths out a few annoying perks, adds a **M
 ## Items
 
 - **Living Tree Shield** (crafted Schrat shield) weighs **8** instead of 12
+- **War Drum**: barbarian drummers now drop their drum. Only a Battle Chanter can play it
 
 ---
 
@@ -70,6 +79,11 @@ The mod is **safe to add to or remove from an existing savegame**.
 ---
 
 ## Changelog
+
+**0.7.0**
+- New perk **Battle Chanter** (Tactician, tier 2): a free Lute, **Battle Song** on the Lute, and **Drums of War** on a War Drum
+- Barbarian drummers drop their **War Drum**
+- Icons are placeholders for now (the Lute, Rally the Troops and Inspiring Presence art)
 
 **0.6.4**
 - Net Pull pulls the target in a straight line to the tile next to you. Before, a target at range 2 was pulled next to you and then slid one more tile around you; now it stops next to you. From range 3 it still comes 2 tiles, and stops early if the line is blocked.
