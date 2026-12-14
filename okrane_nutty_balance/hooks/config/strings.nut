@@ -105,6 +105,19 @@ local tooltip_map = {
 				]
 			}]
 		})
+	},
+	"lone_wolf" : {
+		ID = "perk.lone_wolf",
+		Key = "LoneWolf",
+		Description = ::UPD.getDescription({
+			Fluff = "I work best alone.",
+			Effects = [{
+				Type = ::UPD.EffectType.Passive,
+				Description = [
+					"When no members of your faction are adjacent to you, gain a " + ::MSU.Text.colorPositive("15%") + " bonus to [Melee Skill|Concept.MeleeSkill], [Ranged Skill|Concept.RangeSkill], [Melee Defense|Concept.MeleeDefense], [Ranged Defense|Concept.RangeDefense], and [Resolve|Concept.Bravery]."
+				]
+			}]
+		})
 	}
 
 
