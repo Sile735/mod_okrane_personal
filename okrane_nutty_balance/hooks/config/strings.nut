@@ -116,7 +116,8 @@ local tooltip_map = {
 				Type = ::UPD.EffectType.Passive,
 				Description = [
 					"If you moved this turn, your next attack deals " + ::MSU.Text.colorPositive("+10%") + " damage, plus " + ::MSU.Text.colorPositive("+5%") + " for every tile moved after the first.",
-					"The bonus is lost upon using any skill, [waiting|Concept.Wait] or ending your [turn|Concept.Turn], or swapping your weapon except to or from a throwing weapon."
+					"Any movement counts, including dashes like [$ $|Skill+lunge_skill], [$ $|Skill+footwork] and swapping places.",
+					"The bonus is spent by your next attack, or lost upon [waiting|Concept.Wait] or ending your [turn|Concept.Turn], or swapping your weapon except to or from a throwing weapon."
 				]
 			}]
 		})

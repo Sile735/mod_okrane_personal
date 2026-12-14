@@ -29,7 +29,7 @@ It makes characters a bit sturdier, smooths out a few annoying perks, adds the *
 | Perk | Change |
 |---|---|
 | **Sweeping Strikes** | The old Death Dealer merged in: melee AOE attacks also get **+10%** chance to hit and **10%** more damage |
-| **Death Dealer** | Reworked (Agile, tier 4): if you moved this turn, your next melee or throwing attack deals **+10%** damage, plus **+5%** for every tile moved after the first. Enemies that had it get Sweeping Strikes instead |
+| **Death Dealer** | Reworked (Agile, tier 4): if you moved this turn, your next melee or throwing attack deals **+10%** damage, plus **+5%** for every tile moved after the first. Any movement counts (walking, Lunge and Swift Stab dashes, Footwork, Rotation, Dynamic Duo, being pushed). Spent by your next attack (AOE: every target). Enemies that had it get Sweeping Strikes instead |
 | **Lone Wolf** | Active whenever **no ally is adjacent**. Reforged's extra limit of at most one ally within 2 tiles is gone |
 | **Nine Lives** | **+10 Hitpoints** |
 | **Survival Instinct** | **+5 Hitpoints** |
@@ -85,6 +85,9 @@ The mod is **safe to add to or remove from an existing savegame**.
 ---
 
 ## Changelog
+
+**0.7.7**
+- Death Dealer counts any movement: dashes (Lunge, Swift Stab, the dash tile included), Footwork, Rotation, Dynamic Duo, being pushed. Only your next attack spends the bonus; other skills no longer do
 
 **0.7.6**
 - Death Dealer reworked and back in Agile (tier 4): if you moved this turn, your next attack deals +10% damage, plus +5% for every tile moved after the first
