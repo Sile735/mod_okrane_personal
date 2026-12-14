@@ -28,7 +28,8 @@ It makes characters a bit sturdier, smooths out a few annoying perks, adds the *
 
 | Perk | Change |
 |---|---|
-| **Sweeping Strikes** | Death Dealer merged in: melee AOE attacks also get **+10%** chance to hit and **10%** more damage. **Death Dealer** is removed from the Agile group |
+| **Sweeping Strikes** | The old Death Dealer merged in: melee AOE attacks also get **+10%** chance to hit and **10%** more damage |
+| **Death Dealer** | Reworked (Agile, tier 4): if you moved this turn, your next melee or throwing attack deals **+10%** damage, plus **+5%** for every tile moved after the first. Enemies that had it get Sweeping Strikes instead |
 | **Lone Wolf** | Active whenever **no ally is adjacent**. Reforged's extra limit of at most one ally within 2 tiles is gone |
 | **Nine Lives** | **+10 Hitpoints** |
 | **Survival Instinct** | **+5 Hitpoints** |
@@ -84,6 +85,10 @@ The mod is **safe to add to or remove from an existing savegame**.
 ---
 
 ## Changelog
+
+**0.7.6**
+- Death Dealer reworked and back in Agile (tier 4): if you moved this turn, your next attack deals +10% damage, plus +5% for every tile moved after the first
+- Enemies that had Death Dealer get Sweeping Strikes instead. Sweeping Strikes now always gives its AOE bonus
 
 **0.7.5**
 - Death Dealer merged into Sweeping Strikes: melee AOE attacks get +10% chance to hit and 10% more damage on top of the Reach bonus. Death Dealer is no longer in the Agile group

@@ -106,6 +106,21 @@ local tooltip_map = {
 			}]
 		})
 	},
+	"death_dealer" : {
+		ID = "perk.rf_death_dealer",
+		Key = "RF_DeathDealer",
+		Description = ::UPD.getDescription({
+			Fluff = "Every step of the charge adds weight to the blow.",
+			Requirement = "Melee or Throwing Attack",
+			Effects = [{
+				Type = ::UPD.EffectType.Passive,
+				Description = [
+					"If you moved this turn, your next attack deals " + ::MSU.Text.colorPositive("+10%") + " damage, plus " + ::MSU.Text.colorPositive("+5%") + " for every tile moved after the first.",
+					"The bonus is lost upon using any skill, [waiting|Concept.Wait] or ending your [turn|Concept.Turn], or swapping your weapon except to or from a throwing weapon."
+				]
+			}]
+		})
+	},
 	"lone_wolf" : {
 		ID = "perk.lone_wolf",
 		Key = "LoneWolf",
