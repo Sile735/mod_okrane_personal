@@ -80,6 +80,11 @@ The mod is **safe to add to or remove from an existing savegame**.
 
 ## Changelog
 
+**0.7.3**
+- Hold Steady sounds a military drum (rolls, a march, or a roll and a sergeant's "Ten-hut!")
+- Onslaught sounds a "Charge!" or a war cry
+- Both sounds are public-domain (CC0) recordings from Freesound
+
 **0.7.2**
 - Battle Song plays a war phrase on the lute when cast: the first one in each battle is picked at random, then it alternates between two (from "Battle Song for Lute" by Andrei Krylov)
 - The Battle Song buff has an icon matching the skill, and both show their own icon over the character when used
