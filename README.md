@@ -28,6 +28,7 @@ It makes characters a bit sturdier, smooths out a few annoying perks, adds the *
 
 | Perk | Change |
 |---|---|
+| **Sweeping Strikes** | Death Dealer merged in: melee AOE attacks also get **+10%** chance to hit and **10%** more damage. **Death Dealer** is removed from the Agile group |
 | **Nine Lives** | **+10 Hitpoints** |
 | **Survival Instinct** | **+5 Hitpoints** |
 | **Resilient** (Hold Out) | **+5 Hitpoints**, player characters are **immune to being netted, webbed or rooted** |
@@ -82,6 +83,9 @@ The mod is **safe to add to or remove from an existing savegame**.
 ---
 
 ## Changelog
+
+**0.7.5**
+- Death Dealer merged into Sweeping Strikes: melee AOE attacks get +10% chance to hit and 10% more damage on top of the Reach bonus. Death Dealer is no longer in the Agile group
 
 **0.7.4**
 - Soldier perk group: new tree with Professional, Phalanx, Exude Confidence, Wears it Well and Pattern Recognition. Bodyguards, Champions, Myrmidons, Arbalesters, Hedge Knights, Bastards and two-handed Companions have a 40% chance to get it

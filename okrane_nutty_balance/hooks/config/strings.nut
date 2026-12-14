@@ -89,6 +89,22 @@ local tooltip_map = {
 				}
 			]
 		})
+	},
+	"sweeping_strikes" : {
+		ID = "perk.rf_sweeping_strikes",
+		Key = "RF_SweepingStrikes",
+		Description = ::UPD.getDescription({
+			Fluff = "Like wheat before a scythe! Keep your enemies at bay with the sweeping swings of your weapon.",
+			Requirement = "Melee [AOE|Concept.AOE] attack",
+			Effects = [{
+				Type = ::UPD.EffectType.Passive,
+				Description = [
+					"Melee [AOE|Concept.AOE] attacks gain " + ::MSU.Text.colorPositive("+10%") + " chance to hit and deal " + ::MSU.Text.colorPositive("10%") + " increased damage.",
+					"AOE attacks, hit or miss, increase your [Reach|Concept.Reach] by " + ::MSU.Text.colorPositive("+3") + ". Additionally, the targeted enemies\' [Reach|Concept.Reach] is reduced by " + ::MSU.Text.colorPositive("-3") + " for their attacks against you.",
+					"The [Reach|Concept.Reach] [effect|Concept.StatusEffect] does not stack and lasts until the start of your next [turn|Concept.Turn]."
+				]
+			}]
+		})
 	}
 
 
