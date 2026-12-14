@@ -80,6 +80,10 @@ The mod is **safe to add to or remove from an existing savegame**.
 
 ## Changelog
 
+**0.7.2**
+- Battle Song plays a war phrase on the lute when cast: the first one in each battle is picked at random, then it alternates between two (from "Battle Song for Lute" by Andrei Krylov)
+- The Battle Song buff has an icon matching the skill, and both show their own icon over the character when used
+
 **0.7.1**
 - Battle Chanter has its own perk icon: the lute in a round perk frame, with music notes
 - Battle Song has its own skill icon: golden music notes
@@ -88,7 +92,7 @@ The mod is **safe to add to or remove from an existing savegame**.
 **0.7.0**
 - New perk **Battle Chanter** (Tactician, tier 2): a free Lute, **Battle Song** on the Lute, and **Drums of War** on a War Drum
 - Barbarian drummers drop their **War Drum**
-- Icons are placeholders for now (the Lute, Rally the Troops and Inspiring Presence art)
+- Icons are placeholders for now (replaced in 0.7.1 and 0.7.2)
 
 **0.6.4**
 - Net Pull pulls the target in a straight line to the tile next to you. Before, a target at range 2 was pulled next to you and then slid one more tile around you; now it stops next to you. From range 3 it still comes 2 tiles, and stops early if the line is blocked.

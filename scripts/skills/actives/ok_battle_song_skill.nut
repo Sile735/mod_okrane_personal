@@ -5,7 +5,8 @@ this.ok_battle_song_skill <- ::inherit("scripts/skills/skill", {
 	m = {
 		Range = 6,
 		ResolvePct = 0.2,		// of the singer's Resolve, added to the allies' Resolve
-		InitiativePct = 0.1		// of the singer's Resolve, added to the allies' Initiative
+		InitiativePct = 0.1,		// of the singer's Resolve, added to the allies' Initiative
+		LastSong = -1			// index in SoundOnUse of the song played last this combat, -1 = none yet
 	},
 	function create()
 	{
@@ -14,12 +15,12 @@ this.ok_battle_song_skill <- ::inherit("scripts/skills/skill", {
 		this.m.Description = "Strike up a rousing song on your lute. Allies within earshot stand firmer and move quicker while it rings in their ears.";
 		this.m.Icon = "skills/ok_battle_song.png";
 		this.m.IconDisabled = "skills/ok_battle_song_sw.png";
-		this.m.Overlay = "perk_42_active";
+		this.m.Overlay = "ok_battle_song";	// sprite in gfx/icons.png (brushes/effects.brush)
+		// Two lute phrases (see sound_drafts/battle_song in the workspace). The first song of a combat is picked at
+		// random, then they alternate: see use(). All are listed here so the game preloads them.
 		this.m.SoundOnUse = [
-			"sounds/combat/dlc4/prophet_chant_01.wav",
-			"sounds/combat/dlc4/prophet_chant_02.wav",
-			"sounds/combat/dlc4/prophet_chant_03.wav",
-			"sounds/combat/dlc4/prophet_chant_04.wav"
+			"sounds/ok_battle_song_01.wav",
+			"sounds/ok_battle_song_02.wav"
 		];
 		this.m.Type = ::Const.SkillType.Active;
 		this.m.Order = ::Const.SkillOrder.NonTargeted;
@@ -81,6 +82,34 @@ this.ok_battle_song_skill <- ::inherit("scripts/skills/skill", {
 			}
 		]);
 		return ret;
+	}
+
+	function onCombatStarted()
+	{
+		this.skill.onCombatStarted();
+		this.m.LastSong = -1;
+	}
+
+	// Vanilla use() plays a random entry of SoundOnUse: hand it only the song whose turn it is
+	function use( _targetTile, _forFree = false )
+	{
+		local songs = this.m.SoundOnUse;
+		local next = this.m.LastSong < 0 ? ::Math.rand(0, songs.len() - 1) : (this.m.LastSong + 1) % songs.len();
+		this.m.SoundOnUse = [songs[next]];
+		local used = false;
+		try
+		{
+			used = this.skill.use(_targetTile, _forFree);
+		}
+		catch (err)
+		{
+			this.m.SoundOnUse = songs;
+			throw err;
+		}
+		this.m.SoundOnUse = songs;
+		if (used)
+			this.m.LastSong = next;
+		return used;
 	}
 
 	function onUse( _user, _targetTile )

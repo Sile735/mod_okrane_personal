@@ -12,8 +12,8 @@ this.ok_battle_song_effect <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "effects.ok_battle_song";
 		this.m.Name = "Battle Song";
 		this.m.Description = "An ally's song still rings in this character's ears, steadying the nerves and quickening the step. It fades with every turn.";
-		this.m.Icon = "skills/rf_inspiring_presence_buff_effect.png";	// placeholder: Reforged art
-		this.m.Overlay = "rf_inspiring_presence_buff_effect";
+		this.m.Icon = "skills/ok_battle_song_effect.png";	// the Battle Song art in a round effect frame
+		this.m.Overlay = "ok_battle_song_effect";			// sprite in gfx/icons.png (brushes/effects.brush)
 		this.m.Type = ::Const.SkillType.StatusEffect;
 		this.m.IsActive = false;
 		this.m.IsRemovedAfterBattle = true;

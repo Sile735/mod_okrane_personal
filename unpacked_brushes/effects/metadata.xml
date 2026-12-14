@@ -1,3 +1,5 @@
 <brush name="gfx/icons.png" version ="17">
 	<sprite id="icon_medic" ic="FF495E75" img="icons\medic_effect_small.png" />
+	<sprite id="ok_battle_song" ic="FF23165B" img="icons\ok_battle_song.png" />
+	<sprite id="ok_battle_song_effect" ic="FF23165B" img="icons\ok_battle_song_effect.png" />
 </brush>
