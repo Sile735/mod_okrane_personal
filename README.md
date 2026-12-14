@@ -62,7 +62,6 @@ It makes characters a bit sturdier, smooths out a few annoying perks, adds the *
   - The **first use each battle** also heals **20 Hitpoints** and can target any ally
   - Removes Bleeding and **treats injuries received up to 2 rounds ago** (injuries show "(Fresh)" and the round they were received)
 - **Deathblow** (daggers) – the +33% damage bonus also works against **Staggered** targets, and those targets take an extra **20% armor-ignoring damage**
-- **Lunge** and **Sword Thrust** (fencing swords) – the **-20% chance to hit** is removed
 - **Net Pull** – range **3**; pulls the target in a **straight line** until it stands next to you (2 tiles from range 3, 1 from range 2), stopping early if something is in the way
 - **Free swap:** swapping to or from a **tool** (bombs, nets, …) costs **0 AP once per turn** – shared with Reforged's free dagger swap
 
@@ -85,6 +84,9 @@ The mod is **safe to add to or remove from an existing savegame**.
 ---
 
 ## Changelog
+
+**0.7.8**
+- The fencing sword hit chance change (Lunge, Sword Thrust) moved to Reforged New Weapon Masteries, which now gives fencing swords +10% chance to hit
 
 **0.7.7**
 - Death Dealer counts any movement: dashes (Lunge, Swift Stab, the dash tile included), Footwork, Rotation, Dynamic Duo, being pushed. Only your next attack spends the bonus; other skills no longer do
