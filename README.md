@@ -80,6 +80,11 @@ The mod is **safe to add to or remove from an existing savegame**.
 
 ## Changelog
 
+**0.7.1**
+- Battle Chanter has its own perk icon: the lute in a round perk frame, with music notes
+- Battle Song has its own skill icon: golden music notes
+- Fixed: hovering over Battle Song (and the Battle Song effect on allies) showed no tooltip and logged a script error
+
 **0.7.0**
 - New perk **Battle Chanter** (Tactician, tier 2): a free Lute, **Battle Song** on the Lute, and **Drums of War** on a War Drum
 - Barbarian drummers drop their **War Drum**

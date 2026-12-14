@@ -7,7 +7,7 @@ this.perk_ok_battle_chanter <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "perk.ok_battle_chanter";
 		this.m.Name = ::Const.Strings.PerkName.OK_BattleChanter;
 		this.m.Description = ::Const.Strings.PerkDescription.OK_BattleChanter;
-		this.m.Icon = "skills/active_88.png";
+		this.m.Icon = "ui/perks/ok_battle_chanter.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 	}

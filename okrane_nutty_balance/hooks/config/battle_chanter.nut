@@ -70,7 +70,7 @@
 		Script = "scripts/skills/perks/perk_ok_battle_chanter",
 		Name = ::Const.Strings.PerkName.OK_BattleChanter,
 		Tooltip = ::Const.Strings.PerkDescription.OK_BattleChanter,
-		Icon = "skills/active_88.png",			// placeholder: the vanilla Lute skill art
-		IconDisabled = "skills/active_88_sw.png"
+		Icon = "ui/perks/ok_battle_chanter.png",			// the vanilla Lute art in a perk ring, with music notes
+		IconDisabled = "ui/perks/ok_battle_chanter_sw.png"
 	}
 ]);

@@ -12,8 +12,8 @@ this.ok_battle_song_skill <- ::inherit("scripts/skills/skill", {
 		this.m.ID = "actives.ok_battle_song";
 		this.m.Name = "Battle Song";
 		this.m.Description = "Strike up a rousing song on your lute. Allies within earshot stand firmer and move quicker while it rings in their ears.";
-		this.m.Icon = "ui/perks/perk_42_active.png";			// placeholder: vanilla art
-		this.m.IconDisabled = "ui/perks/perk_42_active_sw.png";
+		this.m.Icon = "skills/ok_battle_song.png";
+		this.m.IconDisabled = "skills/ok_battle_song_sw.png";
 		this.m.Overlay = "perk_42_active";
 		this.m.SoundOnUse = [
 			"sounds/combat/dlc4/prophet_chant_01.wav",
@@ -77,7 +77,7 @@ this.ok_battle_song_skill <- ::inherit("scripts/skills/skill", {
 				id = 13,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "The song wears off evenly over " + ::MSU.Text.colorNeutral(::modONB.BattleChanter.SongTurns) + " turns. Playing it again keeps the stronger bonus and starts the turns over"
+				text = "The song wears off evenly over " + ::MSU.Text.colorPositive(::modONB.BattleChanter.SongTurns) + " turns. Playing it again keeps the stronger bonus and starts the turns over"
 			}
 		]);
 		return ret;

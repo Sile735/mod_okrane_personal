@@ -65,7 +65,7 @@ this.ok_battle_song_effect <- ::inherit("scripts/skills/skill", {
 			type = "text",
 			icon = "ui/icons/special.png",
 			text = this.m.TurnsLeft > 1
-				? "Fades by a quarter at the end of each turn: " + ::MSU.Text.colorNeutral(this.m.TurnsLeft) + " turns left"
+				? "Fades by a quarter at the end of each turn: " + ::MSU.Text.colorPositive(this.m.TurnsLeft) + " turns left"
 				: "Fades away at the end of this turn"
 		});
 		if (this.m.Singer != "")
