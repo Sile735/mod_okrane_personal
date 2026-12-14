@@ -21,7 +21,7 @@ It makes characters a bit sturdier, smooths out a few annoying perks, adds the *
 
 *Tactician perk group, tier 2*
 - Picking it adds a **Lute** to the company's inventory
-- Holding a Lute unlocks **Battle Song** (5 AP, 20 Fatigue): every ally within **6 tiles** gains **+20%** of your Resolve as Resolve and **+10%** of your Resolve as Initiative. The bonus wears off evenly over **4 turns** (full, ¾, ½, ¼). Playing again keeps the stronger bonus and starts the 4 turns over
+- Holding a Lute unlocks **Battle Song** (5 AP, 20 Fatigue): every ally within **6 tiles** gains **+20%** of your Resolve as Resolve and **+10%** of your Resolve as Initiative. The bonus wears off evenly over **4 turns** (full, ¾, ½, ¼). Two songs can ring on an ally at once and their bonuses add up, each fading on its own; a third replaces the weaker of the two if it is stronger
 - Holding a **War Drum** unlocks **Drums of War**, the barbarian drummers' skill, weaker: **6 AP, 30 Fatigue**, allies shed **10 Fatigue** (once per turn), reaching allies within **6 tiles**
 
 ## Perk Changes
@@ -43,6 +43,9 @@ It makes characters a bit sturdier, smooths out a few annoying perks, adds the *
 | **Fast** | **Pathfinder** at tier 2 (instead of Quick Hands) |
 | **Trained** | **Medic** at tier 1; tier 2 is empty (Quick Hands moved to General) |
 | **Tactician** | **Battle Chanter** at tier 2 |
+| **Soldier** | Professional (1), Phalanx (2), Exude Confidence (3), Wears it Well (5), Pattern Recognition (6). Still comes with Trained. Bodyguards, Champions, Myrmidons, Arbalesters, Hedge Knights, Bastards and two-handed Companions get it **40%** of the time |
+| **Knave** | Merged with Trapper: Trickster's Purses (1), Cheap Trick (2), Angler (3), Offhand Training (4), Ghostlike (5), Kingfisher (6) |
+| **Trapper** | Gone. Backgrounds that had it get **Knave**; a chance for either now adds up into a chance for Knave |
 
 ## Skills
 
@@ -79,6 +82,11 @@ The mod is **safe to add to or remove from an existing savegame**.
 ---
 
 ## Changelog
+
+**0.7.4**
+- Soldier perk group: new tree with Professional, Phalanx, Exude Confidence, Wears it Well and Pattern Recognition. Bodyguards, Champions, Myrmidons, Arbalesters, Hedge Knights, Bastards and two-handed Companions have a 40% chance to get it
+- Knave and Trapper merged into one Knave group
+- Battle Song stacks once: a second song adds its bonus on top of the first, and each one still wears off over its own 4 turns. A third song replaces the weaker one if it is stronger
 
 **0.7.3**
 - Hold Steady sounds a military drum (rolls, a march, or a roll and a sergeant's "Ten-hut!")

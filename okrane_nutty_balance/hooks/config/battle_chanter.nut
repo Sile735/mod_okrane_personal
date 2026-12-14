@@ -7,6 +7,7 @@
 ::modONB.BattleChanter <- {
 	PerkID = "perk.ok_battle_chanter",
 	SongTurns = 4,		// Battle Song wears off evenly over this many turns
+	MaxSongs = 2,		// how many Battle Songs can ring on one character at once (their bonuses add up)
 	InstrumentSkills = {	// item ID -> [skill ID, script]
 		"weapon.lute": ["actives.ok_battle_song", "scripts/skills/actives/ok_battle_song_skill"],
 		"weapon.barbarian_drum": ["actives.ok_war_drums", "scripts/skills/actives/ok_war_drums_skill"]

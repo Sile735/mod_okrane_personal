@@ -1,6 +1,7 @@
 // Battle Song (Battle Chanter perk, while holding a Lute): every ally within 6 tiles gains the Battle Song effect
 // (scripts/skills/effects/ok_battle_song_effect.nut): Resolve +20% and Initiative +10% of the singer's Resolve,
-// wearing off evenly over 4 turns. Playing again refreshes it: the stronger bonus is kept and the 4 turns start over.
+// wearing off evenly over 4 turns. Two songs can ring at once and add up, each fading on its own; a third replaces the
+// weaker of the two if it is stronger.
 this.ok_battle_song_skill <- ::inherit("scripts/skills/skill", {
 	m = {
 		Range = 6,
@@ -78,7 +79,7 @@ this.ok_battle_song_skill <- ::inherit("scripts/skills/skill", {
 				id = 13,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "The song wears off evenly over " + ::MSU.Text.colorPositive(::modONB.BattleChanter.SongTurns) + " turns. Playing it again keeps the stronger bonus and starts the turns over"
+				text = "The song wears off evenly over " + ::MSU.Text.colorPositive(::modONB.BattleChanter.SongTurns) + " turns. Up to " + ::MSU.Text.colorPositive(::modONB.BattleChanter.MaxSongs) + " songs ring at once and add up, each fading on its own. A further song replaces the weaker one if it is stronger"
 			}
 		]);
 		return ret;
@@ -128,12 +129,12 @@ this.ok_battle_song_skill <- ::inherit("scripts/skills/skill", {
 			if (effect == null)
 			{
 				effect = ::new("scripts/skills/effects/ok_battle_song_effect");
-				effect.setSong(_user, resolve, initiative);
+				effect.addSong(_user, resolve, initiative);
 				ally.getSkills().add(effect);
 			}
 			else
 			{
-				effect.setSong(_user, resolve, initiative);
+				effect.addSong(_user, resolve, initiative);
 				effect.spawnIcon(effect.m.Overlay, ally.getTile());
 				ally.getSkills().update();
 			}

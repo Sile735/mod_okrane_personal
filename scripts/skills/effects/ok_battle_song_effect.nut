@@ -1,11 +1,10 @@
-// Battle Song effect (from scripts/skills/actives/ok_battle_song_skill.nut): +Resolve and +Initiative, wearing off
-// evenly over 4 turns: the full bonus until the end of this character's turn, then 3/4, 1/2, 1/4, then gone.
+// Battle Song effect (from scripts/skills/actives/ok_battle_song_skill.nut): +Resolve and +Initiative.
+// Every song wears off evenly over 4 turns: its full bonus until the end of this character's turn, then 3/4, 1/2, 1/4,
+// then gone. Up to two songs ring at once and their bonuses add up, each fading on its own. A song heard while two are
+// already ringing replaces the weaker of them (by what is left of it), if the new song is stronger.
 this.ok_battle_song_effect <- ::inherit("scripts/skills/skill", {
 	m = {
-		Resolve = 0,		// full bonus, as sung
-		Initiative = 0,
-		TurnsLeft = 4,
-		Singer = ""			// colored name of who sang it
+		Songs = []		// { Resolve, Initiative (full bonus, as sung), TurnsLeft, Singer (colored name) }
 	},
 	function create()
 	{
@@ -18,30 +17,69 @@ this.ok_battle_song_effect <- ::inherit("scripts/skills/skill", {
 		this.m.IsActive = false;
 		this.m.IsRemovedAfterBattle = true;
 		this.m.IsSerialized = false;
-		this.m.TurnsLeft = ::modONB.BattleChanter.SongTurns;
+		this.m.Songs = [];	// a fresh array, not the one shared by the class
 	}
 
-	// A new song: the stronger of the two bonuses is kept and the turns start over
-	function setSong( _singer, _resolve, _initiative )
+	function addSong( _singer, _resolve, _initiative )
 	{
-		if (_resolve > this.m.Resolve)
-			this.m.Resolve = _resolve;
-		if (_initiative > this.m.Initiative)
-			this.m.Initiative = _initiative;
-		this.m.TurnsLeft = ::modONB.BattleChanter.SongTurns;
-		this.m.Singer = ::Const.UI.getColorizedEntityName(_singer);
+		local song = {
+			Resolve = _resolve,
+			Initiative = _initiative,
+			TurnsLeft = ::modONB.BattleChanter.SongTurns,
+			Singer = ::Const.UI.getColorizedEntityName(_singer)
+		};
+		if (this.m.Songs.len() < ::modONB.BattleChanter.MaxSongs)
+		{
+			this.m.Songs.push(song);
+			return;
+		}
+		local weakest = 0;
+		for (local i = 1; i < this.m.Songs.len(); i++)
+		{
+			if (this.getStrength(this.m.Songs[i]) < this.getStrength(this.m.Songs[weakest]))
+				weakest = i;
+		}
+		if (this.getStrength(song) > this.getStrength(this.m.Songs[weakest]))
+			this.m.Songs[weakest] = song;
 	}
 
-	function getCurrent( _full )
+	function getStrength( _song )
 	{
-		return ::Math.round(_full * this.m.TurnsLeft / ::modONB.BattleChanter.SongTurns.tofloat());
+		return this.getCurrent(_song, _song.Resolve) + this.getCurrent(_song, _song.Initiative);
+	}
+
+	// What is left of one song's bonus
+	function getCurrent( _song, _full )
+	{
+		return ::Math.round(_full * _song.TurnsLeft / ::modONB.BattleChanter.SongTurns.tofloat());
+	}
+
+	function getTotalResolve()
+	{
+		local ret = 0;
+		foreach (song in this.m.Songs)
+			ret += this.getCurrent(song, song.Resolve);
+		return ret;
+	}
+
+	function getTotalInitiative()
+	{
+		local ret = 0;
+		foreach (song in this.m.Songs)
+			ret += this.getCurrent(song, song.Initiative);
+		return ret;
+	}
+
+	function getName()
+	{
+		return this.m.Songs.len() > 1 ? this.m.Name + " (x" + this.m.Songs.len() + ")" : this.m.Name;
 	}
 
 	function getTooltip()
 	{
 		local ret = this.skill.getTooltip();
-		local resolve = this.getCurrent(this.m.Resolve);
-		local initiative = this.getCurrent(this.m.Initiative);
+		local resolve = this.getTotalResolve();
+		local initiative = this.getTotalInitiative();
 		if (resolve != 0)
 		{
 			ret.push({
@@ -60,21 +98,17 @@ this.ok_battle_song_effect <- ::inherit("scripts/skills/skill", {
 				text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(initiative, {AddSign = true}) + " [Initiative|Concept.Initiative]")
 			});
 		}
-		ret.push({
-			id = 12,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = this.m.TurnsLeft > 1
-				? "Fades by a quarter at the end of each turn: " + ::MSU.Text.colorPositive(this.m.TurnsLeft) + " turns left"
-				: "Fades away at the end of this turn"
-		});
-		if (this.m.Singer != "")
+		local id = 12;
+		foreach (song in this.m.Songs)
 		{
+			local who = song.Singer != "" ? "Sung by " + song.Singer : "A song";
 			ret.push({
-				id = 13,
+				id = id++,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Sung by " + this.m.Singer
+				text = song.TurnsLeft > 1
+					? who + ", fades by a quarter at the end of each turn: " + ::MSU.Text.colorPositive(song.TurnsLeft) + " turns left"
+					: who + ", fades away at the end of this turn"
 			});
 		}
 		return ret;
@@ -82,14 +116,21 @@ this.ok_battle_song_effect <- ::inherit("scripts/skills/skill", {
 
 	function onUpdate( _properties )
 	{
-		_properties.Bravery += this.getCurrent(this.m.Resolve);
-		_properties.Initiative += this.getCurrent(this.m.Initiative);
+		_properties.Bravery += this.getTotalResolve();
+		_properties.Initiative += this.getTotalInitiative();
 	}
 
 	function onTurnEnd()
 	{
-		this.m.TurnsLeft--;
-		if (this.m.TurnsLeft <= 0)
+		local left = [];
+		foreach (song in this.m.Songs)
+		{
+			song.TurnsLeft--;
+			if (song.TurnsLeft > 0)
+				left.push(song);
+		}
+		this.m.Songs = left;
+		if (this.m.Songs.len() == 0)
 			this.removeSelf();
 	}
 });
