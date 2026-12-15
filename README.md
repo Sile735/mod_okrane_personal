@@ -70,7 +70,7 @@ Hold **Control** in battle to see everyone's current Initiative beside their hea
   - The **first use each battle** also heals **20 Hitpoints** and can target any ally
   - Removes Bleeding and **treats injuries received up to 2 rounds ago** (injuries show "(Fresh)" and the round they were received)
 - **Deathblow** (daggers) – the +33% damage bonus also works against **Staggered** targets, and those targets take an extra **20% armor-ignoring damage**
-- **Net Pull** – range **3**; pulls the target in a **straight line** until it stands next to you (2 tiles from range 3, 1 from range 2), stopping early if something is in the way
+- **Net Pull** – range **3**; pulls the target until it stands next to you (2 tiles from range 3, 1 from range 2). If the straight way is blocked it takes the tile beside it, and it stops early if every way is blocked
 - **Free swap:** swapping to or from a **tool** (bombs, nets, …) costs **0 AP once per turn** – shared with Reforged's free dagger swap
 
 ## Items
@@ -92,6 +92,9 @@ The mod is **safe to add to or remove from an existing savegame**.
 ---
 
 ## Changelog
+
+**0.8.5**
+- Fix: Net Pull at range 3 was refused when the straight way to you was blocked, even with a free tile beside it. It now uses that tile
 
 **0.8.4**
 - Initiative overlay: the green and red arrows have a dark border, so they stand out better
