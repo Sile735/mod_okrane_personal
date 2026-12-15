@@ -85,6 +85,9 @@ The mod is **safe to add to or remove from an existing savegame**.
 
 ## Changelog
 
+**0.7.9**
+- Fix: Death Dealer counted walked tiles several times (+20% after moving 1 tile instead of +10%)
+
 **0.7.8**
 - The fencing sword hit chance change (Lunge, Sword Thrust) moved to Reforged New Weapon Masteries, which now gives fencing swords +10% chance to hit
 

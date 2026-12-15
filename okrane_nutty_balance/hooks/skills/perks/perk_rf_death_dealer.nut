@@ -1,7 +1,7 @@
 // Death Dealer reworked (its old AOE bonus now lives in Sweeping Strikes):
 // if you moved this turn, your next attack deals +10% damage, plus +5% for every tile moved after the first. No cap.
 //
-// Any movement counts: walking (counted step by step, see hooks/entity/tactical/actor.nut) and every other change of
+// Any movement counts: walking (counted along its path, see hooks/entity/tactical/actor.nut) and every other change of
 // position - dashes (Lunge, Swift Stab), Footwork, Rotation, Dynamic Duo, being pushed back - counted as the distance
 // between where you were and where you are now. Tiles add up over the turn.
 //
@@ -12,6 +12,7 @@
 ::modONB.HooksMod.hook("scripts/skills/perks/perk_rf_death_dealer", function(q) {
 	q.m.TilesMoved <- 0;
 	q.m.AnchorTile <- null;			// where the character stood when movement was last counted
+	q.m.WalkPath <- [];				// tiles of the walk going on that are not counted yet, in order
 	q.m.PendingAttackID <- null;	// the attack that will spend the bonus
 	q.m.LandedTime <- null;			// when that attack struck (null: not yet)
 	q.m.FirstTileBonus <- 10;		// percent
@@ -32,6 +33,7 @@
 		this.m.TilesMoved = 0;
 		this.m.PendingAttackID = null;
 		this.m.LandedTime = null;
+		this.m.WalkPath = [];
 		local actor = this.getContainer().getActor();
 		this.m.AnchorTile = actor.isPlacedOnMap() ? actor.getTile() : null;
 	}
@@ -54,30 +56,48 @@
 		this.m.TilesMoved += _num;
 	}
 
-	// Distance between the anchor and where the character stands now
+	// Index in WalkPath of the tile the character stands on, -1 if it is not on the path
+	q.getWalkIndex <- function()
+	{
+		local tile = this.getContainer().getActor().getTile();
+		for (local i = this.m.WalkPath.len() - 1; i >= 0; i--)
+		{
+			if (this.m.WalkPath[i].getDistanceTo(tile) == 0)
+				return i;
+		}
+		return -1;
+	}
+
+	// Tiles moved since the anchor: the steps reached while walking, otherwise the distance to where the character is
+	// now. Steps announced but not reached yet count nothing: the game announces a step before the walk starts, while
+	// the character still stands on the old tile (and can still be stopped there).
 	q.getUncountedTiles <- function()
 	{
 		local actor = this.getContainer().getActor();
 		if (this.m.AnchorTile == null || !actor.isPlacedOnMap())
 			return 0;
-		return this.m.AnchorTile.getDistanceTo(actor.getTile());
+		local idx = this.getWalkIndex();
+		return idx >= 0 ? idx + 1 : this.m.AnchorTile.getDistanceTo(actor.getTile());
 	}
 
-	// Counts any change of position since the last count (dashes, swaps, teleports, being pushed)
-	q.syncPosition <- function()
+	// Counts any change of position since the last count (walking, dashes, swaps, teleports, being pushed).
+	// _isWalkOver: no walk is going on any more, so steps that were not reached are dropped.
+	q.syncPosition <- function( _isWalkOver = false )
 	{
 		local actor = this.getContainer().getActor();
 		if (!actor.isPlacedOnMap())
 			return;
 		this.addTiles(this.getUncountedTiles());
 		this.m.AnchorTile = actor.getTile();
+		this.m.WalkPath = _isWalkOver ? [] : this.m.WalkPath.slice(this.getWalkIndex() + 1);
 	}
 
 	// Called by the actor for every step of walking, before the step is made
 	q.onWalkStep <- function( _tile )
 	{
-		this.addTiles(this.m.AnchorTile == null ? 1 : this.m.AnchorTile.getDistanceTo(_tile));
-		this.m.AnchorTile = _tile;
+		if (this.m.AnchorTile == null)
+			this.m.AnchorTile = this.getContainer().getActor().getTile();
+		this.m.WalkPath.push(_tile);
 	}
 
 // ---- Bonus
@@ -188,12 +208,12 @@
 
 	q.onMovementFinished <- function()
 	{
-		this.syncPosition();
+		this.syncPosition(true);
 	}
 
 	q.onBeforeAnySkillExecuted <- function( _skill, _targetTile, _targetEntity, _forFree )
 	{
-		this.syncPosition();
+		this.syncPosition(true);
 		if (this.m.PendingAttackID != null)	// a new action: the previous attack has spent the bonus
 		{
 			this.m.TilesMoved = 0;
