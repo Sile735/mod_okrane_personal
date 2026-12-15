@@ -9,6 +9,14 @@ It makes characters a bit sturdier, smooths out a few annoying perks, adds the *
 
 - **Hitpoints on level-up:** 3–5 instead of 2–4
 
+## Initiative Overlay
+
+Hold **Control** in battle to see everyone's current Initiative beside their heads, your side on the left and enemies on the right. It is the number the turn order is sorted by, with fatigue, injuries, effects and the penalty for waiting included, so it shows who acts first next round.
+
+- **Orange**: has waited this round, the penalty is in the number (Relentless has none)
+- **Green or red arrow**: acts first (e.g. Adrenaline) or last (e.g. fleeing) whatever the number
+- The key can be changed in the mod's Keybinds settings
+
 ## New Perk: Medic
 
 *Trained perk group, tier 1*
@@ -84,6 +92,21 @@ The mod is **safe to add to or remove from an existing savegame**.
 ---
 
 ## Changelog
+
+**0.8.4**
+- Initiative overlay: the green and red arrows have a dark border, so they stand out better
+
+**0.8.3**
+- Initiative overlay: orange now marks everyone who has waited this round, also with Relentless, and is a darker shade
+
+**0.8.2**
+- Initiative overlay: closer to the characters, at shoulder height, and slightly smaller
+
+**0.8.1**
+- Initiative overlay: the numbers sit beside the head (allies left, enemies right) instead of over the health bars, in the game's title lettering. Reforged's hit chance labels make room while Control is held
+
+**0.8.0**
+- New: hold Control in battle to see everyone's current Initiative above their heads, fatigue and the penalty for waiting included
 
 **0.7.9**
 - Fix: Death Dealer counted walked tiles several times (+20% after moving 1 tile instead of +10%)

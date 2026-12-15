@@ -1,0 +1,111 @@
+/* Initiative overlay: sizes are in em, JS sets the font size with the camera zoom. Never catches the mouse. */
+.tactical-screen .onb-initiative-overlay
+{
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+/* Reforged's hit chances sit beside the units too: hidden while the Initiative is shown */
+.tactical-screen.onb-initiative-held .rf-hitchance-overlay
+{
+	visibility: hidden;
+}
+
+.tactical-screen .onb-initiative-anchor
+{
+	position: absolute;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+}
+
+/* Vertically centered on the anchor, extending to the right (enemies) or left (allies) of it */
+.tactical-screen .onb-initiative-label
+{
+	position: absolute;
+	left: 0;
+	top: -0.7em;
+	height: 1.4em;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	white-space: nowrap;
+	/* The engraved lettering of the game's titles */
+	font-family: 'Cinzel-Bold', monospace;
+	font-weight: normal;
+	line-height: 1.4em;
+	letter-spacing: 0.03em;
+	color: #f6d98a;
+	text-shadow: -0.06em -0.06em 0 #1a0f05, 0.06em -0.06em 0 #1a0f05, -0.06em 0.06em 0 #1a0f05, 0.06em 0.06em 0 #1a0f05, 0 0.1em 0.2em black, 0 0 0.45em rgba(0, 0, 0, 0.9);
+	pointer-events: none;
+}
+
+.tactical-screen .onb-left .onb-initiative-label
+{
+	left: auto;
+	right: 0;
+}
+
+.tactical-screen .onb-initiative-icon
+{
+	width: 1em;
+	height: 1em;
+	margin-right: 0.15em;
+}
+
+/* Has waited this round: the number includes the penalty, if there is one (none with Relentless) */
+.tactical-screen .onb-waiting .onb-initiative-label
+{
+	color: #d4691a;
+}
+
+/* Acts first (green, up) or last (red, down) next round, whatever the number: a dark triangle as the border,
+   with a bright one centered in it */
+.tactical-screen .onb-initiative-arrow
+{
+	display: none;
+	position: relative;
+	width: 0;
+	height: 0;
+	margin-left: 0.25em;
+	border-left: 0.48em solid transparent;
+	border-right: 0.48em solid transparent;
+}
+
+.tactical-screen .onb-initiative-arrow-fill
+{
+	position: absolute;
+	left: -0.3em;
+	width: 0;
+	height: 0;
+	border-left: 0.3em solid transparent;
+	border-right: 0.3em solid transparent;
+}
+
+.tactical-screen .onb-first .onb-initiative-arrow
+{
+	display: block;
+	border-bottom: 0.82em solid #173d10;
+}
+
+.tactical-screen .onb-first .onb-initiative-arrow-fill
+{
+	top: 0.215em;
+	border-bottom: 0.5em solid #7ccf5a;
+}
+
+.tactical-screen .onb-last .onb-initiative-arrow
+{
+	display: block;
+	border-top: 0.82em solid #4a0f0a;
+}
+
+.tactical-screen .onb-last .onb-initiative-arrow-fill
+{
+	bottom: 0.215em;
+	border-top: 0.5em solid #e0533f;
+}
