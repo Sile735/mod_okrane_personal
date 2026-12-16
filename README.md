@@ -30,7 +30,7 @@ Hold **Control** in battle to see everyone's current Initiative beside their hea
 
 *Tactician perk group, tier 2*
 - Picking it adds a **Lute** to the company's inventory
-- Holding a Lute unlocks **Battle Song** (5 AP, 20 Fatigue): every ally within **6 tiles** gains **+20%** of your Resolve as Resolve and **+10%** of your Resolve as Initiative. The bonus wears off evenly over **4 turns** (full, ¾, ½, ¼). Two songs can ring on an ally at once and their bonuses add up, each fading on its own; a third replaces the weaker of the two if it is stronger
+- Holding a Lute unlocks **Battle Song** (5 AP, 20 Fatigue): every ally within **6 tiles** gains **+20%** of your Resolve as Resolve and **+20%** of your Resolve as Initiative. The bonus wears off evenly over **4 turns** (full, ¾, ½, ¼). Two songs can ring on an ally at once and their bonuses add up, each fading on its own; a third replaces the weaker of the two if it is stronger
 - Holding a **War Drum** unlocks **Drums of War**, the barbarian drummers' skill, weaker: **6 AP, 30 Fatigue**, allies shed **10 Fatigue** (once per turn), reaching allies within **6 tiles**
 
 ## Perk Changes
@@ -93,6 +93,9 @@ The mod is **safe to add to or remove from an existing savegame**.
 ---
 
 ## Changelog
+
+**0.8.8**
+- Battle Song gives 20% of your Resolve as Initiative (was 10%), the same as for Resolve
 
 **0.8.7**
 - Fix: Lancers (More Backgrounds and Events) and Swordmasters lost Professional, and with it the whole Soldier group in the perk tree and try-out windows. Brothers who already lost it get it back when the save is loaded

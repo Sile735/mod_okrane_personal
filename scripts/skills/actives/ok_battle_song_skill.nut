@@ -1,12 +1,12 @@
 // Battle Song (Battle Chanter perk, while holding a Lute): every ally within 6 tiles gains the Battle Song effect
-// (scripts/skills/effects/ok_battle_song_effect.nut): Resolve +20% and Initiative +10% of the singer's Resolve,
+// (scripts/skills/effects/ok_battle_song_effect.nut): Resolve and Initiative +20% of the singer's Resolve each,
 // wearing off evenly over 4 turns. Two songs can ring at once and add up, each fading on its own; a third replaces the
 // weaker of the two if it is stronger.
 this.ok_battle_song_skill <- ::inherit("scripts/skills/skill", {
 	m = {
 		Range = 6,
 		ResolvePct = 0.2,		// of the singer's Resolve, added to the allies' Resolve
-		InitiativePct = 0.1,		// of the singer's Resolve, added to the allies' Initiative
+		InitiativePct = 0.2,		// of the singer's Resolve, added to the allies' Initiative
 		LastSong = -1			// index in SoundOnUse of the song played last this combat, -1 = none yet
 	},
 	function create()
