@@ -63,6 +63,34 @@
 	color: #d4691a;
 }
 
+/* Turn over this round: the number is underlined in its own color, with a dark border */
+.tactical-screen .onb-initiative-number
+{
+	position: relative;
+}
+
+.tactical-screen .onb-initiative-underline
+{
+	display: none;
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 0.1em;
+	background-color: #f6d98a;
+	border: 0.06em solid #1a0f05;
+}
+
+.tactical-screen .onb-turn-over .onb-initiative-underline
+{
+	display: block;
+}
+
+.tactical-screen .onb-waiting .onb-initiative-underline
+{
+	background-color: #d4691a;
+}
+
 /* Acts first (green, up) or last (red, down) next round, whatever the number: a dark triangle as the border,
    with a bright one centered in it */
 .tactical-screen .onb-initiative-arrow

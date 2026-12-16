@@ -96,7 +96,7 @@ ONB_InitiativeOverlay.prototype.createLabel = function( _id )
 	var label = $('<div class="onb-initiative-label"/>');
 	var value = $('<span class="onb-initiative-value"/>');
 	label.append($('<img class="onb-initiative-icon"/>').attr('src', Path.GFX + 'ui/icons/initiative.png'));
-	label.append(value);
+	label.append($('<div class="onb-initiative-number"/>').append(value).append($('<div class="onb-initiative-underline"/>')));
 	label.append($('<div class="onb-initiative-arrow"><div class="onb-initiative-arrow-fill"></div></div>'));
 	div.append(label);
 	this.mContainer.append(div);
@@ -104,7 +104,7 @@ ONB_InitiativeOverlay.prototype.createLabel = function( _id )
 	return this.mLabels[_id];
 };
 
-// _labels: array of { id, x, y, isLeft, scale, value, isWaiting, order }; labels not in it are removed
+// _labels: array of { id, x, y, isLeft, scale, value, isWaiting, isTurnOver, order }; labels not in it are removed
 ONB_InitiativeOverlay.prototype.setLabels = function( _labels )
 {
 	if (this.mContainer === null)
@@ -121,13 +121,14 @@ ONB_InitiativeOverlay.prototype.setLabels = function( _labels )
 		if (label === undefined)
 			label = this.createLabel(data.id);
 
-		var key = data.value + '|' + data.isWaiting + '|' + data.order + '|' + data.isLeft;
+		var key = data.value + '|' + data.isWaiting + '|' + data.isTurnOver + '|' + data.order + '|' + data.isLeft;
 		if (label.key !== key)
 		{
 			label.key = key;
 			label.value.text(data.value);
 			label.div.toggleClass('onb-left', data.isLeft === true);
 			label.div.toggleClass('onb-waiting', data.isWaiting === true);
+			label.div.toggleClass('onb-turn-over', data.isTurnOver === true);
 			label.div.toggleClass('onb-first', data.order > 0);
 			label.div.toggleClass('onb-last', data.order < 0);
 		}

@@ -14,6 +14,7 @@ It makes characters a bit sturdier, smooths out a few annoying perks, adds the *
 Hold **Control** in battle to see everyone's current Initiative beside their heads, your side on the left and enemies on the right. It is the number the turn order is sorted by, with fatigue, injuries, effects and the penalty for waiting included, so it shows who acts first next round.
 
 - **Orange**: has waited this round, the penalty is in the number (Relentless has none)
+- **Underlined**: their turn is over this round
 - **Green or red arrow**: acts first (e.g. Adrenaline) or last (e.g. fleeing) whatever the number
 - The key can be changed in the mod's Keybinds settings
 
@@ -92,6 +93,12 @@ The mod is **safe to add to or remove from an existing savegame**.
 ---
 
 ## Changelog
+
+**0.8.7**
+- Fix: Lancers (More Backgrounds and Events) and Swordmasters lost Professional, and with it the whole Soldier group in the perk tree and try-out windows. Brothers who already lost it get it back when the save is loaded
+
+**0.8.6**
+- Initiative overlay: the number is underlined when the character's turn is over this round
 
 **0.8.5**
 - Fix: Net Pull at range 3 was refused when the straight way to you was blocked, even with a free tile beside it. It now uses that tile

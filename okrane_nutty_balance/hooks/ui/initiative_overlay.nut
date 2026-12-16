@@ -28,7 +28,7 @@
 	IsShown = false,
 	LastRefresh = -1.0,
 	LastCameraKey = null,
-	Entries = [],				// what is shown: { Actor, value, isWaiting, order }
+	Entries = [],				// what is shown: { Actor, value, isWaiting, isTurnOver, order }
 
 	function reset()
 	{
@@ -55,14 +55,22 @@
 		return _actor.isAlive() && !_actor.isDying() && _actor.isPlacedOnMap() && !_actor.isHiddenToPlayer();
 	}
 
-	// { value, isWaiting, order }: isWaiting is true for everyone who has waited this round, also with Relentless,
-	// which takes away the penalty; order is 1 for "acts first", -1 for "acts last", otherwise 0
+	// Whether the character has no turn left this round. Same check as "Turn done" in the vanilla tooltip: whoever still
+	// has a turn, also after waiting, is in the turn sequence. Those who never take turns are not counted.
+	function isTurnOver( _actor )
+	{
+		return _actor.m.IsActingEachTurn && ::Tactical.TurnSequenceBar.getTurnsUntilActive(_actor.getID()) == null;
+	}
+
+	// { value, isWaiting, isTurnOver, order }: isWaiting is true for everyone who has waited this round, also with
+	// Relentless, which takes away the penalty; order is 1 for "acts first", -1 for "acts last", otherwise 0
 	function getInitiativeData( _actor )
 	{
 		local p = _actor.getCurrentProperties();
 		local ret = {
 			value = _actor.getTurnOrderInitiative(),
 			isWaiting = _actor.isWaitActionSpent(),
+			isTurnOver = this.isTurnOver(_actor),
 			order = 0
 		};
 		if (::Math.abs(p.InitiativeForTurnOrderAdditional) >= this.ForcedOrderThreshold)
@@ -129,6 +137,7 @@
 			scale = ::Math.maxf(this.MinScale, ::Math.minf(this.MaxScale, 1.0 / _camera.Zoom)) * this.ReferenceUIScale / _camera.UIScale,
 			value = _entry.value,
 			isWaiting = _entry.isWaiting,
+			isTurnOver = _entry.isTurnOver,
 			order = _entry.order
 		};
 	}
@@ -179,7 +188,7 @@
 	}
 };
 
-::modONB.Mod.Keybinds.addJSKeybind(::modONB.InitiativeOverlay.KeybindID, "ctrl", "Show Initiative", "Hold in battle to see everyone\'s current Initiative beside their heads, with fatigue and the penalty for waiting included.");
+::modONB.Mod.Keybinds.addJSKeybind(::modONB.InitiativeOverlay.KeybindID, "ctrl", "Show Initiative", "Hold in battle to see everyone\'s current Initiative beside their heads, with fatigue and the penalty for waiting included. Underlined: their turn is over this round.");
 
 ::Hooks.registerJS("ui/mods/mod_okrane_personal/initiative_overlay.js");
 ::Hooks.registerCSS("ui/mods/mod_okrane_personal/initiative_overlay.css");
