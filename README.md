@@ -44,6 +44,7 @@ Hold **Control** in battle to see everyone's current Initiative beside their hea
 | **Survival Instinct** | **+5 Hitpoints** |
 | **Resilient** (Hold Out) | **+5 Hitpoints**, player characters are **immune to being netted, webbed or rooted** |
 | **Bags and Belts** | Items in bags never reduce Maximum Fatigue – **two-handed weapons included** |
+| **Trickster's Purses** | Also unlocks **Refill Bags** (6 AP, 10 Fatigue): refills all your empty bag slots with sand or dirt from the ground, so Throw Pocket Sand gets one use for each of them again. Cannot be used while an enemy is adjacent |
 | **Quick Hands** | One free item swap per turn with **any** item – shields and two-handed weapons included |
 | **Supporter** | No longer refunds Action Points – reworked **Encourage** instead (see below) |
 
@@ -93,6 +94,9 @@ The mod is **safe to add to or remove from an existing savegame**.
 ---
 
 ## Changelog
+
+**0.8.9**
+- Trickster's Purses: new skill **Refill Bags** (6 AP, 10 Fatigue) refills all your empty bag slots with sand or dirt, so Throw Pocket Sand can be used again. Not next to an enemy
 
 **0.8.8**
 - Battle Song gives 20% of your Resolve as Initiative (was 10%), the same as for Resolve

@@ -29,6 +29,28 @@ local tooltip_map = {
 			}]
 		})
 	},
+	"tricksters_purses" : {
+		ID = "perk.rf_tricksters_purses",
+		Key = "RF_TrickstersPurses",
+		Description = ::UPD.getDescription({
+			Fluff = "My bags contain goodies of all sorts...",
+			Effects = [
+				{
+					Type = ::UPD.EffectType.Passive,
+					Description = [
+						"Unlock two extra [bag slots|Concept.BagSlots]."
+					]
+				},
+				{
+					Type = ::UPD.EffectType.Active,
+					Description = [
+						"Unlocks the [$ $|Skill+rf_pocket_sand_skill] skill which allows you to store sand in your empty [bag slots|Concept.BagSlots] to distract nearby enemies with.",
+						"Unlocks the [$ $|Skill+ok_refill_bags_skill] skill which refills all your empty [bag slots|Concept.BagSlots] with sand or dirt from the ground. Cannot be used while an enemy is adjacent."
+					]
+				}
+			]
+		})
+	},
 	"bags_and_belts" : {
 		ID = "perk.bags_and_belts",
 		Key = "BagsAndBelts",
